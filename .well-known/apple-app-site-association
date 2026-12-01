@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "SYUXWGPPKM.com.jp.littleus"
+        ],
+        "components": [
+          {
+            "/": "/i",
+            "comment": "An invitation link without the trailing slash."
+          },
+          {
+            "/": "/i/*",
+            "comment": "Little Us invitations. The token travels in the URL fragment, which browsers never send to the server."
+          }
+        ]
+      }
+    ]
+  }
+}

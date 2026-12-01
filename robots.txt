@@ -1,0 +1,6 @@
+# jaypark1990.github.io: host-wide rules for every project on this host.
+# Public marketing pages are open to every crawler, including AI crawlers (SEO ruling R1).
+User-agent: *
+Allow: /
+
+Sitemap: https://jaypark1990.github.io/support-library-site/little-us/sitemap.xml
