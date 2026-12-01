@@ -5,17 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TPptXrTfN3s4IBFKw5jaRPJDouKqmy1drTPJcPcPkIg='; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="apple-itunes-app" content="app-id=6832396638">
 <title>A Little Us invitation</title>
-<style>body{font:17px/1.5 ui-rounded,-apple-system,system-ui,sans-serif;background:#fbf7ef;color:#1d2a5c;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:26rem;text-align:center}h1{font-size:1.5rem;margin:0 0 .5rem}a.cta{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border-radius:999px;background:#d9622b;color:#fff;text-decoration:none;font-weight:600}</style>
+<style>body{font:17px/1.5 ui-rounded,-apple-system,system-ui,sans-serif;background:#fbf7ef;color:#1d2a5c;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:26rem;text-align:center}h1{font-size:1.5rem;margin:0 0 .5rem}a[hidden]{display:none}a.cta{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border-radius:999px;background:#d9622b;color:#fff;text-decoration:none;font-weight:600}</style>
 </head>
 <body>
 <main>
 <h1>You're invited to a Little Us room</h1>
 <p>Open this link on your iPhone with Little Us installed and the invitation opens in the app.</p>
+<p>Already have Little Us? Update it in the App Store, then tap the link again.</p>
+<a class="cta" id="open" href="#" hidden>Open in Little Us</a>
 <p>Don't have it yet? Get Little Us, then tap the invitation link again. Invitations last 24 hours and work once.</p>
 <a class="cta" href="https://apps.apple.com/app/id6832396638" rel="noreferrer">Get Little Us on the App Store</a>
 </main>
+<script>
+(function () {
+  // Reads the invitation from the fragment (which never leaves this device) and builds the legacy
+  // littleus://invite?token= link for builds that lack Universal Links. No network, no logging.
+  var h = location.hash.replace(/^#/, ''), parts = h.split('&'), token = parts[0] || '';
+  var ok = /^[0-9a-f]{64}$/.test(token) && [0, 32].every(function (o) {
+    return token.charAt(o + 12) === '4' && '89ab'.indexOf(token.charAt(o + 16)) >= 0;
+  });
+  if (!ok) return;
+  var hint = {};
+  parts.slice(1).forEach(function (piece) {
+    var i = piece.indexOf('='); if (i < 1) return;
+    var k = piece.slice(0, i), v = piece.slice(i + 1);
+    if (k in hint) return;
+    if (k === 'from' || k === 'room') {
+      var d; try { d = decodeURIComponent(v); } catch (e) { return; }
+      d = d.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').trim();
+      if (d && d.length <= 80) hint[k] = v;
+    } else if (k === 'l' && v === '1') hint.l = v;
+    else if (k === 't' && /^[pfg]$/.test(v)) hint.t = v;
+  });
+  if (!hint.l) delete hint.t;
+  var q = 'token=' + token;
+  ['from', 'room', 'l', 't'].forEach(function (k) { if (hint[k] !== undefined) q += '&' + k + '=' + hint[k]; });
+  var a = document.getElementById('open');
+  a.href = 'littleus://invite?' + q;
+  a.hidden = false;
+})();
+</script>
 </body>
 </html>
