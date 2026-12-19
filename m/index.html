@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TjkJ4W/GO+hJXvNW3mms92qW1Y9mimZa7/hJrzugF2w='; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Open this invite in Meowbloom</title>
+<style>body{font:17px/1.5 ui-rounded,-apple-system,system-ui,sans-serif;background:#131321;color:#fdf8ef;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:26rem;text-align:center}h1{font-size:1.5rem;margin:0 0 .5rem;color:#fdf8ef}p{margin:.5rem 0;color:#fdf8ef;opacity:.9}a[hidden]{display:none}a.cta{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border-radius:999px;background:#46f0d2;color:#131321;text-decoration:none;font-weight:600}.soon{font-weight:600;color:#46f0d2}</style>
+</head>
+<body>
+<main>
+<h1>Open this invite in Meowbloom</h1>
+<p>Open this link on your iPhone with Meowbloom installed and the invite opens in the app.</p>
+<p class="soon">Meowbloom is coming soon to the App Store.</p>
+<a class="cta" id="open" href="#" hidden>Open in Little Us</a>
+</main>
+<script>
+(function () {
+  // The invite token lives only in the URL fragment. It never goes to a server, analytics or a log.
+  var token = location.hash.replace(/^#/, '').split('&')[0];
+  if (!token) return;
+  var a = document.getElementById('open');
+  a.href = 'littleus://invite?token=' + encodeURIComponent(token);
+  a.hidden = false;
+})();
+</script>
+</body>
+</html>

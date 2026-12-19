@@ -15,6 +15,21 @@
             "comment": "Little Us invitations. The token travels in the URL fragment, which browsers never send to the server."
           }
         ]
+      },
+      {
+        "appIDs": [
+          "SYUXWGPPKM.com.jp.meowbloom"
+        ],
+        "components": [
+          {
+            "/": "/m",
+            "comment": "A Meowbloom invitation link without the trailing slash."
+          },
+          {
+            "/": "/m/*",
+            "comment": "Meowbloom invitations. The token travels in the URL fragment, which browsers never send to the server."
+          }
+        ]
       }
     ]
   }
