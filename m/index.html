@@ -1,30 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uQBTLaoN4EDG4J60XJLQyXE44qTFsyH8WAqBBq0EzBY='; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Meowbloom invite</title>
-<style>body{font:17px/1.5 ui-rounded,-apple-system,system-ui,sans-serif;background:#43277A;color:#fdf8ef;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:26rem;text-align:center}h1{font-size:1.5rem;margin:0 0 .5rem;color:#fdf8ef}p{margin:.5rem 0;color:#fdf8ef;opacity:.9}a[hidden]{display:none}a.cta{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border-radius:999px;background:#FF86C2;color:#1F1235;text-decoration:none;font-weight:600}.help{font-size:.9rem;margin-top:1.2rem}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You’re invited to Meowbloom</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-la563t8xW9dSR3QMNK5ad6M/MT9iNF6rjLzUAaxN5pg='; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#B08CBB">
+  <meta property="og:site_name" content="Meowbloom">
+  <meta property="og:title" content="You’re invited to a little island">
+  <meta property="og:description" content="Meowbloom is a cozy island game for friends and couples.">
+  <meta property="og:image" content="https://jaypark1990.github.io/support-library-site/meowbloom/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+  <link rel="stylesheet" href="invite.css">
 </head>
 <body>
-<main>
-<h1>You're invited to an island</h1>
-<p>Tap the button on the iPhone that has Meowbloom.</p>
-<a class="cta" id="open" href="#" hidden>Open in Meowbloom</a>
-<p class="help">Nothing happened? Open this page in Safari and tap again.</p>
-</main>
-<script>
+  <main>
+    <p class="wordmark">Meowbloom</p>
+    <div class="paper">
+      <img class="joon" src="joonjoon-sit.webp" width="499" height="768" alt="JoonJoon, a small cat in a plum hood, sitting on a letter.">
+      <h1>You’re invited to a little island</h1>
+      <p>Meowbloom is a cozy island game for friends and couples.</p>
+      <p id="open-row" hidden><a class="button" id="open" href="#">Open Meowbloom</a></p>
+      <p class="small" id="stuck" hidden>Nothing happened? Open this page in Safari on your iPhone and tap again.</p>
+      <p id="no-token" hidden>This link lost its invitation on the way. Tap it again in the message, or ask for a new one.</p>
+      <p class="get">Don’t have it yet? It’s coming soon to iPhone.</p>
+      <p class="small">Got a six-character code? In the app, tap <strong>I have an invite</strong>. Invitations work for 24 hours.</p>
+    </div>
+  </main>
+  <script>
+// The invitation is only in the part of the link after #, which browsers never send to a server. It goes to the app and nowhere else.
 (function () {
-  // The invite token lives only in the URL fragment. It never goes to a server, analytics or a log.
-  var token = location.hash.replace(/^#/, '').split('&')[0];
-  if (!token) return;
-  var a = document.getElementById('open');
-  a.href = 'meowbloom://invite?token=' + encodeURIComponent(token);
-  a.hidden = false;
+  var parts = location.hash.slice(1).split('&');
+  var half = '[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}';
+  var show = function (id) { document.getElementById(id).hidden = false; };
+  if (!new RegExp('^' + half + half + '$').test(parts[0])) { show('no-token'); return; }
+  // Who it is from and the island's name, which the app shows before sign-in.
+  var hints = parts.slice(1).filter(function (p) { return /^(from|room|l|t)=[^&]*$/.test(p); });
+  document.getElementById('open').href = 'meowbloom://invite?' + ['token=' + parts[0]].concat(hints).join('&');
+  show('open-row');
+  show('stuck');
 })();
-</script>
+  </script>
 </body>
 </html>

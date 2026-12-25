@@ -1,0 +1,36 @@
+@font-face { font-family: "Fredoka"; src: url("Fredoka-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fredoka"; src: url("Fredoka-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("Nunito-latin.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+
+:root { --top: #b08cbb; --mid: #e3a0ab; --low: #f8c39e; --sea: #8f7fb4; }
+/* After dark the island's sky turns to night. The letter stays paper. */
+@media (prefers-color-scheme: dark) { :root { --top: #1d1138; --mid: #3f2c6e; --low: #54458a; --sea: #29194d; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; min-height: 100%; background: linear-gradient(var(--top), var(--mid) 42%, var(--low) 68%, var(--sea)) no-repeat var(--sea); }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 28px 20px 40px;
+  color: #1e1430; font: 500 1.125rem/1.55 "Nunito", ui-rounded, system-ui, sans-serif; text-align: center;
+}
+[hidden] { display: none !important; }
+main { width: min(100%, 27rem); }
+img { display: block; height: auto; }
+h1, p { margin: 0; }
+.wordmark {
+  margin: 0 -10px; font: 700 min(13.5vw, 3.6rem)/1.1 "Fredoka", ui-rounded, system-ui, sans-serif;
+  color: #fff9ef; -webkit-text-stroke: .11em #3a2168; paint-order: stroke fill; filter: drop-shadow(0 4px 0 #3a216855);
+}
+.paper { position: relative; margin-top: 176px; padding: 44px 26px 28px; background: #fff9ef; border-radius: 24px; box-shadow: 0 5px 0 #ecd6bd, 0 22px 44px #1e143055; }
+.joon { position: absolute; left: 50%; bottom: calc(100% - 46px); width: 138px; margin-left: -72px; }
+h1 { font: 700 1.85rem/1.12 "Fredoka", ui-rounded, system-ui, sans-serif; text-wrap: balance; }
+.paper p { margin-top: 12px; text-wrap: pretty; }
+.button {
+  display: block; margin-top: 20px; padding: 15px 20px; border-radius: 26px; color: #1e1430; text-decoration: none;
+  font: 600 1.3rem/1.2 "Fredoka", ui-rounded, system-ui, sans-serif;
+  background: linear-gradient(#ffabd3, #ff79b8); box-shadow: 0 4px 0 #c9688f;
+}
+.button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9688f; }
+.paper .get { margin-top: 22px; font-weight: 700; }
+.badge { display: inline-block; border-radius: 12px; }
+.paper .small { font-size: 1rem; color: #604a78; }
+:focus-visible { outline: 3px solid #6941b8; outline-offset: 4px; }
